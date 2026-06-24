@@ -1,0 +1,35 @@
+openssl req -new -x509 -days 365 -out /home/altovil/Desktop/fake-ap/cert.pem -keyout /home/altovil/Desktop/fake-ap/cert.key
+
+Enter PEM pass phrase:altovil
+Verifying - Enter PEM pass phrase:
+-----
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) [AU]:IN
+State or Province Name (full name) [Some-State]:Puducherry
+Locality Name (eg, city) []:Pomdicherry
+Organization Name (eg, company) [Internet Widgits Pty Ltd]:ALTOVIL GROUPS
+Organizational Unit Name (eg, section) []:CYBER-OPS           
+Common Name (e.g. server FQDN or YOUR name) []:ALTOVIL
+Email Address []:altovil@inbox.ru
+*********************************************************************************
+
+
+<VirtualHost *:443>
+	SSLEngine On
+	SSLCertificateFile /home/altovil/Desktop/fake-ap/cert.pem
+	SSLCertificateKeyFile /home/altovil/Desktop/fake-ap/cert.key
+
+</VirtualHost>	
+
+********************************************************************************
+pluma /etc/apache2/sites-enabled/000-default.conf
+
+a2dismod ssl #disable ssl
+
+a2enmod ssl #enable ssl

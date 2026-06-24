@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airtel Firmware Update</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+
+    /* Header */
+    .header {
+      background-color: #e31e26;
+      color: white;
+      padding: 10px 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #000;
+      overflow: hidden;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .navbar a {
+      color: white;
+      padding: 8px 15px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .navbar a:hover {
+      background-color: #333;
+    }
+
+    /* Main Content */
+    .content {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .content h2 {
+      color: #e31e26;
+    }
+
+    .firmware-card {
+      background-color: #e6e5e5;
+      padding: 15px;
+      margin: 10px auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 300px;
+    }
+
+    .firmware-card h3 {
+      color: #e31e26;
+      margin-bottom: 10px;
+    }
+
+    .firmware-card button {
+      background-color: #e36161;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .firmware-card button:hover {
+      background-color: #c11820;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #000;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.8rem;
+    }
+
+    /* Modal */
+    .modal {
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-content {
+      background-color: #fff;
+      width: 90%;
+      max-width: 400px;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-content h2 {
+      color: #e31e26;
+    }
+
+    .form-group {
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .modal-buttons {
+      margin-top: 15px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .modal-buttons button {
+      width: 48%;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .btn-login {
+      background-color: #e31e26;
+      color: white;
+    }
+
+    .btn-login:hover {
+      background-color: #c11820;
+    }
+
+    .btn-cancel {
+      background-color: #ccc;
+    }
+
+    .btn-cancel:hover {
+      background-color: #bbb;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <h1>Airtel Firmware Update Portal</h1>
+  </div>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <a href="https://www.airtel.in/">Home</a>
+    <a href="https://www.airtel.in/prepaid-support">Support</a>
+    <a href="#">Download</a>
+    <a href="#" onclick="openModal()">Wi-Fi Login</a>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <h2>Welcome to Airtel Firmware Update</h2>
+    <p>Keep your Airtel Wifi devices up-to-date with the latest firmware versions for better performance and new features.</p>
+
+    <div class="firmware-card">
+      <h3>Firmware v1.5.0</h3>
+      <p>Improved network stability and bug fixes.</p>
+      <button>Download Now</button>
+    </div>
+
+    <div class="firmware-card">
+      <h3>Firmware v1.4.5</h3>
+      <p>Performance enhancements and security updates.</p>
+      <button>Download Now</button>
+    </div>
+
+    <div class="firmware-card">
+      <h3>Firmware v1.3.0</h3>
+      <p>Minor bug fixes and optimizations.</p>
+      <button>Download Now </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    &copy; 2025 Airtel. All rights reserved. | <a href="https://www.airtel.in/privacy-policy" style="color: white;">Privacy Policy</a> | <a href="https://www.airtel.in/broadband-tnc" style="color: white;">Terms & Conditions</a>
+  </div>
+
+  <!-- Modal -->
+  <div id="loginModal" class="modal"> 
+    <div class="modal-content">
+      <h2>Wi-Fi Login</h2>
+      <form>
+        <div class="form-group">
+          <label for="username">Username:</label>
+          <input type="text" id="username" name="username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+        <div class="modal-buttons">
+          <button type="button" class="btn-login" onclick="closeModal()">Login</button>
+          <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById("loginModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("loginModal").style.display = "none";
+    }
+    
+    window.onload = function () {
+      document.getElementById("loginModal").style.display = "flex"; 
+    };
+  </script>
+</body>
+</html>

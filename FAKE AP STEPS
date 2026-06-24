@@ -1,0 +1,15 @@
+service NetworkManager stop
+sudo killall hostapd
+sudo killall dnsmasq
+
+dnsmasq -C /home/altovil/Desktop/fake-ap/dnsmasq.conf
+
+hostapd /home/altovil/Desktop/fake-ap/hostapd.conf -B
+
+ifconfig wlx98254aed7ded 10.0.0.1 netmask 255.255.255.0
+
+#ifconfig to check
+
+service apache2 start
+
+sudo systemctl restart apache2
